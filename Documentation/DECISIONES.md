@@ -107,3 +107,10 @@ Si cambian `jump_speed`, `grav`, `move_speed` o `jump_cut_speed`, se deben revis
 - Arte definitivo del jugador.
 - Enemigos y salas de los demás niveles.
 - Parallax, tilesets, audio, menús, inventario y guardado.
+
+## Arquitectura reutilizable de mundos
+
+- Cada zona se construye en su propia room. `level_get` resuelve la definición de la room y los scripts de nivel devuelven datos para terreno, decoración, spawns y salidas; los temas contienen colores, capas, roles de tileset y tablas de autotile.
+- El terreno usa una cuadrícula única de 32 px: `0` vacío, `1` colisión y `2` visual. Los segmentos de suelo generan dos filas colisionables y relleno visual; las plataformas ocupan celdas `1`. La cuadrícula alimenta tanto `obj_solid` como el tilemap.
+- Las capas de fondo/parallax, decoración y terreno se crean en runtime con depths definidos por rol. Las salidas usan rectángulos de datos y fundidos; `global.run` conserva vida y spawn entre zonas. La vida se guarda al cruzar una salida y la muerte reinicia la zona con la vida de entrada. `rm_init` conserva el flujo legado y no consulta `global.run`.
+- Pendiente de arte para la Zona 1: `ts_comarca_ground` (autotile 4 × 5 tiles de 32 × 32, primera celda vacía); `ts_comarca_wood` y `ts_comarca_cave` quedan como roles previstos. Fondos pendientes: `spr_bg_comarca_sky`, `spr_bg_comarca_far` y `spr_bg_comarca_near`; `spr_bg_shire` ocupa la capa media. Decoración pendiente: `spr_decor_comarca_round_door`, `spr_decor_comarca_house`, `spr_decor_comarca_house_large`, `spr_decor_comarca_party_tree`, `spr_decor_comarca_sign`, `spr_decor_comarca_fence`, `spr_decor_comarca_lantern`, `spr_decor_comarca_bush` y `spr_decor_comarca_flower`. Se recomiendan orígenes centrados abajo para las piezas de escenario. Los recursos resueltos por nombre deben llevar la etiqueta `world_runtime_assets` para evitar que el compilador los elimine.
