@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_level_comarca_01",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_level_comarca_01",
+  "parent":{
+    "name":"Levels",
+    "path":"folders/Scripts/Levels.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
